@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>To MY LOVE❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Pacifico&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ffd6e0,#ff8fab);
+overflow-x:hidden;
+}
+
+/* landing */
+
+.landing{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+h1{
+font-family:'Pacifico',cursive;
+color:#ff4d6d;
+font-size:42px;
+}
+
+.buttons{
+display:flex;
+gap:20px;
+margin-top:20px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:12px;
+font-size:16px;
+cursor:pointer;
+background:#ff4d6d;
+color:white;
+}
+
+#noBtn{
+position:absolute;
+}
+
+/* gallery */
+
+.gallery{
+padding:70px 20px;
+background:#fff0f5;
+text-align:center;
+}
+
+.rope{
+width:90%;
+height:4px;
+background:#8d6e63;
+margin:40px auto;
+position:relative;
+}
+
+.gallery-row{
+display:flex;
+justify-content:center;
+gap:40px;
+margin-top:-20px;
+flex-wrap:wrap;
+}
+
+.polaroid{
+background:white;
+padding:10px;
+width:200px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+transform:rotate(-3deg);
+transition:0.3s;
+}
+
+.polaroid:hover{
+transform:scale(1.05) rotate(0deg);
+}
+
+.polaroid img{
+width:100%;
+border-radius:10px;
+}
+
+.caption{
+margin-top:8px;
+font-size:14px;
+}
+
+/* secret */
+
+.secret{
+padding:70px 20px;
+text-align:center;
+}
+
+.notes{
+display:none;
+max-width:600px;
+margin:auto;
+}
+
+.note{
+background:#ffd6e0;
+padding:15px;
+margin:10px;
+border-radius:10px;
+}
+
+/* heart cursor */
+
+.heart{
+position:fixed;
+pointer-events:none;
+animation:floatUp 1s forwards;
+}
+
+@keyframes floatUp{
+0%{opacity:1; transform:translateY(0);}
+100%{opacity:0; transform:translateY(-30px);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<section class="landing">
+
+<h1>Helloo Achumaaaa 💗</h1>
+<p>Warning: This website contains dangerously cute memories.</p>
+
+<h2>Will you be my girlfriend? 🥺</h2>
+
+<div class="buttons">
+<button onclick="sayYes()">YES 💕</button>
+<button id="noBtn">NO 🙈</button>
+</div>
+
+</section>
+
+
+<section class="gallery" id="gallery">
+
+<h1>Our Memories 📸</h1>
+
+<div class="rope"></div>
+
+<div class="gallery-row">
+
+<div class="polaroid">
+<img src="photo1.jpeg">
+<div class="caption">My favourite smile</div>
+</div>
+
+<div class="polaroid">
+<img src="photo2.jpeg">
+<div class="caption">The day my heart chose you</div>
+</div>
+
+<div class="polaroid">
+<img src="photo3.jpeg">
+<div class="caption">My favourite human</div>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="secret">
+
+<h1>Secret Alley 🌸</h1>
+
+<input type="password" id="pass" placeholder="Enter password">
+<button onclick="checkPassword()">Unlock</button>
+
+<div class="notes" id="notes">
+
+<div class="note">You make my worst days better.</div>
+<div class="note">Your smile fixes everything.</div>
+<div class="note">Life feels lighter with you.</div>
+
+</div>
+
+</section>
+
+<script>
+
+/* YES */
+
+function sayYes(){
+
+confetti({
+particleCount:120,
+spread:70,
+origin:{y:0.6}
+});
+
+document.getElementById("gallery").scrollIntoView({behavior:"smooth"});
+
+}
+
+/* NO button dodge */
+
+const noBtn=document.getElementById("noBtn");
+
+document.addEventListener("mousemove",function(e){
+
+const rect=noBtn.getBoundingClientRect();
+
+const distX=Math.abs(e.clientX-rect.left);
+const distY=Math.abs(e.clientY-rect.top);
+
+if(distX<80 && distY<50){
+
+const x=Math.random()*window.innerWidth;
+const y=Math.random()*window.innerHeight;
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+}
+
+});
+
+/* password */
+
+function checkPassword(){
+
+let pass=document.getElementById("pass").value;
+
+if(pass==="04-12-2006"){
+
+confetti({
+particleCount:80,
+spread:60
+});
+
+document.getElementById("notes").style.display="block";
+
+}
+
+else{
+
+alert("Wrong password 🥺");
+
+}
+
+}
+
+/* heart cursor */
+
+document.addEventListener("mousemove",function(e){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+const emojis=["💖","💕","🌸","❤️","✨"];
+
+heart.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+
+heart.style.left=e.clientX+"px";
+heart.style.top=e.clientY+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},1000);
+
+});
+
+</script>
+
+</body>
+</html>
